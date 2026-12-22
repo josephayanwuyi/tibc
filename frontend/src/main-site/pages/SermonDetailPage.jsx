@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Check, Share2 } from "lucide-react";
-import { apiRequest } from "../lib/api";
+import { apiRequest } from "../../shared/lib/api";
 import Navbar from "../components/Navbar";
 import GiveBanner from "../components/GiveBanner";
 import Footer from "../components/Footer";
-import { EmptyState, LoadingSpinner, StatusBanner } from "../components/UIPrimitives";
-import fallbackThumb from "../assets/b9d5c538ecbbbe91.png";
+import { EmptyState, LoadingSpinner, StatusBanner } from "../../shared/components/UIPrimitives";
+import fallbackThumb from "../../shared/assets/b9d5c538ecbbbe91.png";
 
 function formatLongDate(dateStr) {
   if (!dateStr) return "";

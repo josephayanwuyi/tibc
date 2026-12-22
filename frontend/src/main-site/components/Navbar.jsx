@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { useSiteContent } from "../context/SiteContext";
-import logoIcon from "../assets/36606132a4fb2ab2.svg";
-import playArrowDark from "../assets/0c38a788ba4859d1.svg";
+import { useSiteContent } from "../../shared/context/SiteContext";
+import { getAdminSiteUrl } from "../../shared/lib/siteMode";
+import { EDITORIAL_EASE } from "../../shared/components/MotionPrimitives";
+import logoIcon from "../../shared/assets/36606132a4fb2ab2.svg";
+import playArrowDark from "../../shared/assets/0c38a788ba4859d1.svg";
 
 const NAV_LINKS = [
   { to: "/", label: "Home", end: true },
@@ -94,49 +97,60 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="border-t border-[#55433e] bg-[#140c0a] px-5 py-4 md:hidden">
-          <nav className="flex flex-col gap-2">
-            {NAV_LINKS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `rounded-[4px] px-3 py-2.5 text-[15px] font-semibold ${
-                    isActive
-                      ? "bg-[#261e1b] text-[#ffb5a0] border-l-2 border-[#ffb5a0]"
-                      : "text-[#dbc1ba] hover:bg-[#261e1b] hover:text-[#feede9]"
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-            <NavLink
-              to="/give"
-              onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `rounded-[4px] px-3 py-2.5 text-[15px] font-semibold ${
-                  isActive
-                    ? "bg-[#261e1b] text-[#ffb5a0]"
-                    : "text-[#dbc1ba] hover:bg-[#261e1b] hover:text-[#feede9]"
-                }`
-              }
-            >
-              Give &amp; Offerings
-            </NavLink>
-            <Link
-              to="/admin"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 border-t border-[#55433e] pt-3 px-3 text-[13px] font-medium text-[#dbc1ba] hover:text-[#feede9]"
-            >
-              Staff Admin Portal →
-            </Link>
-          </nav>
-        </div>
-      )}
+      <AnimatePresence initial={false}>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-nav-drawer"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+            className="overflow-hidden border-t border-[#55433e] bg-[#140c0a] md:hidden"
+          >
+            <div className="px-5 py-4">
+              <nav className="flex flex-col gap-2">
+                {NAV_LINKS.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `rounded-[4px] px-3 py-2.5 text-[15px] font-semibold ${
+                        isActive
+                          ? "bg-[#261e1b] text-[#ffb5a0] border-l-2 border-[#ffb5a0]"
+                          : "text-[#dbc1ba] hover:bg-[#261e1b] hover:text-[#feede9]"
+                      }`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+                <NavLink
+                  to="/give"
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `rounded-[4px] px-3 py-2.5 text-[15px] font-semibold ${
+                      isActive
+                        ? "bg-[#261e1b] text-[#ffb5a0]"
+                        : "text-[#dbc1ba] hover:bg-[#261e1b] hover:text-[#feede9]"
+                    }`
+                  }
+                >
+                  Give &amp; Offerings
+                </NavLink>
+                <a
+                  href={getAdminSiteUrl("/login")}
+                  onClick={() => setMobileOpen(false)}
+                  className="mt-2 border-t border-[#55433e] pt-3 px-3 text-[13px] font-medium text-[#dbc1ba] hover:text-[#feede9]"
+                >
+                  Staff Admin Portal →
+                </a>
+              </nav>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

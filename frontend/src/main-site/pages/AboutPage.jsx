@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import { useSiteContent } from "../context/SiteContext";
+import { useSiteContent } from "../../shared/context/SiteContext";
 import Navbar from "../components/Navbar";
 import GiveBanner from "../components/GiveBanner";
 import Footer from "../components/Footer";
-import { LoadingSpinner } from "../components/UIPrimitives";
-import churchExteriorImg from "../assets/fc36470f054f0716.png";
-import arrowRightDark from "../assets/8ae831d55945fb81.svg";
+import { LoadingSpinner } from "../../shared/components/UIPrimitives";
+import churchExteriorImg from "../../shared/assets/fc36470f054f0716.png";
+import arrowRightDark from "../../shared/assets/8ae831d55945fb81.svg";
 
 export default function AboutPage() {
   const { site_settings: settings, pastors, loading } = useSiteContent();
@@ -191,14 +191,14 @@ export default function AboutPage() {
                 {pastors.map((pastor) => (
                   <article
                     key={pastor.id}
-                    className="flex flex-col sm:flex-row gap-6 rounded-[8px] border border-[#55433e] bg-[#261e1b] p-6"
+                    className="flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-[8px] border border-[#55433e] bg-[#261e1b] p-5 sm:p-6"
                   >
-                    <div className="h-[180px] w-full sm:w-[150px] shrink-0 overflow-hidden rounded-[6px] border border-[#55433e] bg-[#140c0a] flex items-center justify-center">
+                    <div className="mx-auto aspect-[4/5] w-full max-w-[220px] shrink-0 overflow-hidden rounded-[6px] border border-[#55433e] bg-[#140c0a] flex items-center justify-center sm:mx-0 sm:aspect-auto sm:h-[180px] sm:w-[150px]">
                       {pastor.photo_url ? (
                         <img
                           src={pastor.photo_url}
                           alt={pastor.name}
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-cover object-top"
                         />
                       ) : (
                         <span className="font-display text-[32px] text-[#ffb5a0]">
@@ -225,30 +225,30 @@ export default function AboutPage() {
             )}
 
             {/* Visit This Sunday Banner */}
-            <div className="rounded-[8px] border border-[#55433e] bg-[#261e1b] p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="rounded-[8px] border border-[#55433e] bg-[#261e1b] p-5 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6">
               <div className="max-w-[560px]">
-                <p className="text-[12px] font-medium uppercase tracking-[1.2px] text-[#ffb5a0]">
+                <p className="text-[11px] sm:text-[12px] font-medium uppercase tracking-[1.1px] sm:tracking-[1.2px] text-[#ffb5a0]">
                   VISIT THIS SUNDAY
                 </p>
-                <h3 className="mt-1 font-display text-[32px] uppercase text-white">
+                <h3 className="mt-1 font-display text-[clamp(1.6rem,6.8vw,2rem)] leading-[1.1] sm:text-[32px] uppercase text-white">
                   COME WORSHIP WITH US THIS SUNDAY.
                 </h3>
-                <p className="mt-2 text-[15px] leading-[24px] text-[#dbc1ba]">
+                <p className="mt-1.5 sm:mt-2 text-[14px] leading-[22px] sm:text-[15px] sm:leading-[24px] text-[#dbc1ba]">
                   Service on {settings?.sunday_service_times || "Sundays · 9:00"} at{" "}
                   {settings?.sanctuary_address || "No. 2 Papa Alapo, Ogbomoso"}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex w-full items-center gap-2.5 sm:w-auto sm:gap-3">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-[4px] bg-white px-5 py-3 text-[14px] font-semibold text-[#221a17] hover:bg-[#feede9]"
+                  className="inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center gap-1.5 sm:gap-2 rounded-[4px] bg-white px-3 py-2.5 sm:px-5 sm:py-3 text-[13px] sm:text-[14px] font-semibold text-[#221a17] hover:bg-[#feede9] whitespace-nowrap"
                 >
                   <span>Plan Your Visit</span>
-                  <img src={arrowRightDark} alt="" className="size-4" />
+                  <img src={arrowRightDark} alt="" className="size-3.5 sm:size-4 shrink-0" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center rounded-[4px] border border-[#dbc1ba] px-5 py-3 text-[14px] font-semibold text-white hover:bg-white/10"
+                  className="inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center rounded-[4px] border border-[#dbc1ba] px-3 py-2.5 sm:px-5 sm:py-3 text-[13px] sm:text-[14px] font-semibold text-white hover:bg-white/10 whitespace-nowrap"
                 >
                   Contact Us
                 </Link>

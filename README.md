@@ -1,11 +1,15 @@
-# TIBC / Covenant Chapel — Full-Stack Church Website
+# TIBC — Full-Stack Church Website
 
 Complete React + Vite + Tailwind CSS frontend and Python + Django + Django REST Framework backend with PostgreSQL and Cloudinary media integration.
 
 ## Project Structure
 
 - `backend/` — Django 5 + DRF project (`accounts`, `content`, `sermons`, `events`)
-- `frontend/` — React 18 + Vite + Tailwind CSS v3 SPA
+- `frontend/` — React 18 + Vite + Tailwind CSS v3 SPA organized into three app folders sharing one build and API:
+  - `frontend/src/main-site/` — Public church website (`MainSiteApp.jsx`, `components/`, `pages/`)
+  - `frontend/src/admin/` — Admin portal (`AdminApp.jsx`, `components/`, `pages/`)
+  - `frontend/src/bookstore/` — Bookstore portal (`BookstoreApp.jsx`, `pages/`)
+  - `frontend/src/shared/` — Shared `components/`, `context/`, `lib/`, and `assets/`
 - `docs/BUILD_STATUS.md` — Implementation progress and environment notes
 - `.env.example` — Root environment variable template
 
@@ -47,10 +51,21 @@ Complete React + Vite + Tailwind CSS frontend and Python + Django + Django REST 
    npm run dev
    ```
 
-## Key Routes
+## Key Routes & Subdomain Architecture
 
-- Public Website: `/`, `/about`, `/sermons`, `/sermons/:slug`, `/events`, `/events/:slug`, `/contact`, `/give`
-- Protected Admin Dashboard: `/admin/login`, `/admin`, `/admin/sermons`, `/admin/events`, `/admin/announcements`, `/admin/messages`, `/admin/content`
+One frontend deployment serves three hostname-based experiences backed by the same Django API (`VITE_API_BASE_URL`):
+
+- **Main website** (`www.yourchurch.com` / `localhost:5173`): `/`, `/about`, `/sermons`, `/sermons/:slug`, `/events`, `/events/:slug`, `/contact`, `/give`
+- **Admin portal** (`admin.yourchurch.com` / `admin.localhost:5173`): `/login`, `/`, `/sermons`, `/events`, `/announcements`, `/messages`, `/content` (with legacy `/admin/*` redirects; bare `localhost:5173/admin/*` fallback remains supported locally when `VITE_ADMIN_SITE_URL` is unset)
+- **Bookstore** (`bookstore.yourchurch.com` / `bookstore.localhost:5173`): `/` (independent bookstore portal entry connected to shared site content)
+
+### Deployment Checklist for Subdomains
+
+1. Add `www.yourchurch.com`, `admin.yourchurch.com`, and `bookstore.yourchurch.com` to the same frontend hosting project (HTTPS enabled automatically by Vercel / Netlify / Render).
+2. Add DNS `CNAME` records pointing `admin` and `bookstore` (and `www`) to your frontend host's target.
+3. SPA fallback rewrites are included in `frontend/vercel.json` (Vercel) and `frontend/public/_redirects` (Netlify / Cloudflare Pages / Render Static Site).
+4. Set backend `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS` to include `https://www.yourchurch.com`, `https://yourchurch.com`, `https://admin.yourchurch.com`, and `https://bookstore.yourchurch.com`.
+5. Optionally set `VITE_MAIN_SITE_URL`, `VITE_ADMIN_SITE_URL`, and `VITE_BOOKSTORE_SITE_URL` in the frontend host environment variables.
 
 ## Testing
 

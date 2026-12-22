@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
-import { apiRequest } from "../lib/api";
+import { apiRequest } from "../../shared/lib/api";
 import Navbar from "../components/Navbar";
 import GiveBanner from "../components/GiveBanner";
 import Footer from "../components/Footer";
-import { EmptyState, LoadingSpinner, StatusBanner } from "../components/UIPrimitives";
-import featuredFallbackImg from "../assets/b9d5c538ecbbbe91.png";
-import playWhiteIcon from "../assets/b40319e72cb26488.svg";
-import playTerracottaIcon from "../assets/e111478e154ad781.svg";
+import { EmptyState, LoadingSpinner, StatusBanner } from "../../shared/components/UIPrimitives";
+import featuredFallbackImg from "../../shared/assets/b9d5c538ecbbbe91.png";
+import playWhiteIcon from "../../shared/assets/b40319e72cb26488.svg";
+import playTerracottaIcon from "../../shared/assets/e111478e154ad781.svg";
 
 function formatShortDate(dateStr) {
   if (!dateStr) return "";

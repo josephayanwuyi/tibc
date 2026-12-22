@@ -15,6 +15,11 @@
   - Admin pages: `AdminLoginPage`, `AdminDashboardPage`, `AdminSermonsPage`, `AdminEventsPage`, `AdminAnnouncementsPage`, `AdminMessagesPage`, `AdminSiteContentPage` behind `ProtectedRoute`.
   - Responsive mobile, tablet, and desktop layouts using Tailwind CSS and Figma palette/typography.
 
+- **Subdomain Frontend Architecture & Mobile Fixes (Dec 2026)**:
+  - Organized `frontend/src/` into three app folders (`main-site/`, `admin/`, `bookstore/`) plus `shared/` (`assets/`, `components/`, `context/`, `lib/`) with hostname-based routing in `App.jsx` preserving one Vite build and one Django backend.
+  - Added SPA rewrite configs (`frontend/vercel.json`, `frontend/public/_redirects`) and documented DNS/CORS/CSRF env vars in `.env.example`, `frontend/.env.example`, and `README.md`.
+  - Redid mobile responsiveness fixes in `main-site/pages/HomePage.jsx` (preserving user copy edits and removing the broken `sm`/`leading-[6px]` classes), `main-site/components/GiveBanner.jsx`, and `main-site/pages/AboutPage.jsx` (`aspect-[4/5] object-cover object-top` on mobile pastor portraits, `150x180` desktop unchanged).
+
 ## Verification & Remaining External Infrastructure
 
 - **PostgreSQL**: PostgreSQL server binary (`psql`/`postgres`) is not running on port 5432 in the local machine environment (only `C:\Program Files\PostgreSQL\18\data` exists). Migrations, `seed_data`, Django integration tests, and full-stack live runtime verification were executed with `USE_SQLITE=True` as a local dev fallback. Once PostgreSQL 18 is running and `.env` is populated with `DB_NAME`/`DB_USER`/`DB_PASSWORD` (or `DATABASE_URL`), run `python manage.py migrate && python manage.py seed_data`.

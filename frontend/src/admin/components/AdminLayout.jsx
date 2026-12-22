@@ -12,18 +12,19 @@ import {
   Mic,
   X,
 } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
-import { useSiteContent } from "../context/SiteContext";
-import logoIcon from "../assets/36606132a4fb2ab2.svg";
-import pastorAvatar from "../assets/e57d2cc10171890d.png";
+import { useAuth } from "../../shared/context/AuthContext";
+import { useSiteContent } from "../../shared/context/SiteContext";
+import { adminRoutePath, getMainSiteUrl } from "../../shared/lib/siteMode";
+import logoIcon from "../../shared/assets/36606132a4fb2ab2.svg";
+import pastorAvatar from "../../shared/assets/e57d2cc10171890d.png";
 
 const ADMIN_NAV = [
-  { to: "/admin", label: "Overview", icon: LayoutDashboard, end: true },
-  { to: "/admin/sermons", label: "Sermons & Media", icon: Mic },
-  { to: "/admin/events", label: "Events & RSVPs", icon: Calendar },
-  { to: "/admin/announcements", label: "Announcements", icon: Megaphone },
-  { to: "/admin/messages", label: "Prayer & Contact", icon: Mail },
-  { to: "/admin/content", label: "Site Content", icon: FileEdit },
+  { to: "/", label: "Overview", icon: LayoutDashboard, end: true },
+  { to: "/sermons", label: "Sermons & Media", icon: Mic },
+  { to: "/events", label: "Events & RSVPs", icon: Calendar },
+  { to: "/announcements", label: "Announcements", icon: Megaphone },
+  { to: "/messages", label: "Prayer & Contact", icon: Mail },
+  { to: "/content", label: "Site Content", icon: FileEdit },
 ];
 
 export default function AdminLayout({ eyebrow, title, headerRight, children }) {
@@ -34,13 +35,13 @@ export default function AdminLayout({ eyebrow, title, headerRight, children }) {
 
   const handleLogout = async () => {
     await logout();
-    navigate("/admin/login", { replace: true });
+    navigate(adminRoutePath("/login"), { replace: true });
   };
 
   const SidebarContent = ({ onNavigate }) => (
     <div className="flex h-full flex-col justify-between bg-[#140c0a] text-[#feede9]">
       <div className="p-6 flex flex-col gap-8">
-        <Link to="/admin" onClick={onNavigate} className="flex items-center gap-3">
+        <Link to={adminRoutePath("/")} onClick={onNavigate} className="flex items-center gap-3">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-[4px] bg-[#7e331d]">
             <img src={logoIcon} alt="" className="size-[18px]" />
           </div>
@@ -60,7 +61,7 @@ export default function AdminLayout({ eyebrow, title, headerRight, children }) {
             return (
               <NavLink
                 key={item.to}
-                to={item.to}
+                to={adminRoutePath(item.to)}
                 end={item.end}
                 onClick={onNavigate}
                 className={({ isActive }) =>
@@ -97,14 +98,14 @@ export default function AdminLayout({ eyebrow, title, headerRight, children }) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <Link
-            to="/"
+          <a
+            href={getMainSiteUrl("/")}
             onClick={onNavigate}
             className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#dbc1ba] hover:text-[#feede9]"
           >
             <ExternalLink className="size-3.5" />
             <span>View Public Website</span>
-          </Link>
+          </a>
           <button
             type="button"
             onClick={handleLogout}
@@ -129,19 +130,19 @@ export default function AdminLayout({ eyebrow, title, headerRight, children }) {
 
       {/* Mobile Top Bar */}
       <div className="flex items-center justify-between border-b border-[#55433e] bg-[#140c0a] px-4 py-3 text-[#feede9] lg:hidden">
-        <Link to="/admin" className="flex items-center gap-2.5">
+        <Link to={adminRoutePath("/")} className="flex items-center gap-2.5">
           <div className="flex size-8 items-center justify-center rounded-[4px] bg-[#7e331d]">
             <img src={logoIcon} alt="" className="size-4" />
           </div>
           <span className="font-display text-[17px] uppercase tracking-[0.4px]">PARISH ADMIN</span>
         </Link>
         <div className="flex items-center gap-2">
-          <Link
-            to="/"
+          <a
+            href={getMainSiteUrl("/")}
             className="rounded-[4px] border border-[#55433e] bg-[#261e1b] px-3 py-1.5 text-[12px] font-semibold text-[#feede9]"
           >
             Public Site
-          </Link>
+          </a>
           <button
             type="button"
             aria-label="Toggle admin navigation"

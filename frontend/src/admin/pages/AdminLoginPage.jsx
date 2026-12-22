@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
-import { useSiteContent } from "../context/SiteContext";
-import { StatusBanner } from "../components/UIPrimitives";
-import logoIcon from "../assets/36606132a4fb2ab2.svg";
+import { useAuth } from "../../shared/context/AuthContext";
+import { useSiteContent } from "../../shared/context/SiteContext";
+import { adminRoutePath, getMainSiteUrl } from "../../shared/lib/siteMode";
+import { StatusBanner } from "../../shared/components/UIPrimitives";
+import logoIcon from "../../shared/assets/36606132a4fb2ab2.svg";
 
 export default function AdminLoginPage() {
   const { isAuthenticated, login } = useAuth();
@@ -19,7 +20,7 @@ export default function AdminLoginPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  const redirectTo = location.state?.from?.pathname || "/admin";
+  const redirectTo = location.state?.from?.pathname || adminRoutePath("/");
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -137,13 +138,13 @@ export default function AdminLoginPage() {
         </div>
 
         <div className="text-center">
-          <Link
-            to="/"
+          <a
+            href={getMainSiteUrl("/")}
             className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#55433e] hover:text-[#221a17]"
           >
             <ArrowLeft className="size-3.5" />
             <span>Return to Public Website</span>
-          </Link>
+          </a>
         </div>
       </div>
     </div>

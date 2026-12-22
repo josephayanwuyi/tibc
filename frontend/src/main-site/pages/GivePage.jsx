@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Check, Copy, Lock } from "lucide-react";
-import { useSiteContent } from "../context/SiteContext";
+import { useSiteContent } from "../../shared/context/SiteContext";
 import Navbar from "../components/Navbar";
 import GiveBanner from "../components/GiveBanner";
 import Footer from "../components/Footer";
-import { LoadingSpinner, StatusBanner } from "../components/UIPrimitives";
-import giveHeroImg from "../assets/18f40310d8e1fade.png";
+import { LoadingSpinner, StatusBanner } from "../../shared/components/UIPrimitives";
+import giveHeroImg from "../../shared/assets/18f40310d8e1fade.png";
 
 export default function GivePage() {
   const { site_settings: settings, giving_accounts: accounts, loading } = useSiteContent();

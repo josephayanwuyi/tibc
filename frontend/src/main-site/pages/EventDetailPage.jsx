@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Calendar, Download, MapPin, Users } from "lucide-react";
-import { apiRequest, getApiUrl } from "../lib/api";
+import { apiRequest, getApiUrl } from "../../shared/lib/api";
 import Navbar from "../components/Navbar";
 import GiveBanner from "../components/GiveBanner";
 import Footer from "../components/Footer";
-import { EmptyState, LoadingSpinner, StatusBanner } from "../components/UIPrimitives";
-import eventFallbackImg from "../assets/91e835c090bd4606.png";
+import { EmptyState, LoadingSpinner, StatusBanner } from "../../shared/components/UIPrimitives";
+import eventFallbackImg from "../../shared/assets/91e835c090bd4606.png";
 
 function formatFullDate(dateStr) {
   if (!dateStr) return "";

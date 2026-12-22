@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Calendar, Search } from "lucide-react";
-import { apiRequest } from "../lib/api";
-import { useSiteContent } from "../context/SiteContext";
+import { apiRequest } from "../../shared/lib/api";
+import { useSiteContent } from "../../shared/context/SiteContext";
 import Navbar from "../components/Navbar";
 import GiveBanner from "../components/GiveBanner";
 import Footer from "../components/Footer";
-import { EmptyState, LoadingSpinner, StatusBanner } from "../components/UIPrimitives";
-import eventFallbackImg from "../assets/91e835c090bd4606.png";
+import { EmptyState, LoadingSpinner, StatusBanner } from "../../shared/components/UIPrimitives";
+import eventFallbackImg from "../../shared/assets/91e835c090bd4606.png";
 
 const CATEGORIES = ["All Events", "Worship", "Fellowship", "Choir & Music", "Outreach"];
 

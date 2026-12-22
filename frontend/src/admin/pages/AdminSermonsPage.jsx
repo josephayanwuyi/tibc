@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { ExternalLink, Plus, Trash2, Upload } from "lucide-react";
-import { apiRequest } from "../lib/api";
+import { apiRequest } from "../../shared/lib/api";
+import { getMainSiteUrl } from "../../shared/lib/siteMode";
 import AdminLayout from "../components/AdminLayout";
-import { LoadingSpinner, StatusBanner } from "../components/UIPrimitives";
+import { LoadingSpinner, StatusBanner } from "../../shared/components/UIPrimitives";
 
 const EMPTY_SERMON = {
   title: "",
@@ -161,13 +162,13 @@ export default function AdminSermonsPage() {
       title="SERMONS & MEDIA"
       headerRight={
         <>
-          <Link
-            to="/sermons"
+          <a
+            href={getMainSiteUrl("/sermons")}
             className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#dbc1ba] bg-white px-4 py-2 text-[13px] font-semibold text-[#221a17] hover:bg-[#fff1ed]"
           >
             <ExternalLink className="size-3.5" />
             <span>View Live Page</span>
-          </Link>
+          </a>
           <button
             type="button"
             onClick={handleNew}

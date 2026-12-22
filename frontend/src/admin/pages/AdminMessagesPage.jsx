@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { Check, Lock, Mail, Trash2 } from "lucide-react";
-import { apiRequest } from "../lib/api";
+import { apiRequest } from "../../shared/lib/api";
 import AdminLayout from "../components/AdminLayout";
-import { EmptyState, LoadingSpinner, StatusBanner } from "../components/UIPrimitives";
+import { EmptyState, LoadingSpinner, StatusBanner } from "../../shared/components/UIPrimitives";
 
 function formatTimestamp(isoStr) {
   if (!isoStr) return "";

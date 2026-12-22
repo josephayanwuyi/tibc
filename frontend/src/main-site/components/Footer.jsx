@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useSiteContent } from "../context/SiteContext";
-import logoIcon from "../assets/36606132a4fb2ab2.svg";
-import pinIcon from "../assets/abab34c8ea248b54.svg";
-import mailIcon from "../assets/28b1b11a324276c9.svg";
-import phoneIcon from "../assets/941c66c6ded4504d.svg";
-import igIcon from "../assets/4ab56ef7128c14d9.svg";
-import ytIcon from "../assets/afcd0c40435f5d35.svg";
-import spIcon from "../assets/900f0926f7098d1f.svg";
-import globeIcon from "../assets/a28733fa0dc4cdad.svg";
+import { useSiteContent } from "../../shared/context/SiteContext";
+import { getAdminSiteUrl } from "../../shared/lib/siteMode";
+import logoIcon from "../../shared/assets/36606132a4fb2ab2.svg";
+import pinIcon from "../../shared/assets/abab34c8ea248b54.svg";
+import mailIcon from "../../shared/assets/28b1b11a324276c9.svg";
+import phoneIcon from "../../shared/assets/941c66c6ded4504d.svg";
+import igIcon from "../../shared/assets/4ab56ef7128c14d9.svg";
+import ytIcon from "../../shared/assets/afcd0c40435f5d35.svg";
+import spIcon from "../../shared/assets/900f0926f7098d1f.svg";
+import globeIcon from "../../shared/assets/a28733fa0dc4cdad.svg";
 
 export default function Footer() {
   const { site_settings: settings } = useSiteContent();
@@ -72,9 +73,9 @@ export default function Footer() {
             <Link to="/contact" className="hover:text-[#feede9]">
               Contact Us
             </Link>
-            <Link to="/admin/login" className="text-[#ffb5a0] hover:text-[#feede9]">
+            <a href={getAdminSiteUrl("/login")} className="text-[#ffb5a0] hover:text-[#feede9]">
               Church Staff Sign In
-            </Link>
+            </a>
           </nav>
         </div>
 

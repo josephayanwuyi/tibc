@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { apiRequest } from "../lib/api";
-import { useSiteContent } from "../context/SiteContext";
+import { apiRequest } from "../../shared/lib/api";
+import { useSiteContent } from "../../shared/context/SiteContext";
 import Navbar from "../components/Navbar";
 import GiveBanner from "../components/GiveBanner";
 import Footer from "../components/Footer";
-import { StatusBanner } from "../components/UIPrimitives";
-import arrowRightWhite from "../assets/41d06b6581be8e19.svg";
+import { StatusBanner } from "../../shared/components/UIPrimitives";
+import arrowRightWhite from "../../shared/assets/41d06b6581be8e19.svg";
 
 const TOPICS = [
   "Worship with us",

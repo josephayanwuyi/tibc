@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { apiRequest } from "../lib/api";
-import { useSiteContent } from "../context/SiteContext";
+import { apiRequest } from "../../shared/lib/api";
+import { useSiteContent } from "../../shared/context/SiteContext";
 import AdminLayout from "../components/AdminLayout";
-import { LoadingSpinner, StatusBanner } from "../components/UIPrimitives";
+import { LoadingSpinner, StatusBanner } from "../../shared/components/UIPrimitives";
 
 export default function AdminSiteContentPage() {
   const { refreshSiteContent } = useSiteContent();

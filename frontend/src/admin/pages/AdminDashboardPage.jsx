@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Calendar, Mail, Megaphone, Mic, Plus, Search } from "lucide-react";
-import { apiRequest } from "../lib/api";
+import { apiRequest } from "../../shared/lib/api";
+import { adminRoutePath } from "../../shared/lib/siteMode";
 import AdminLayout from "../components/AdminLayout";
-import { LoadingSpinner, StatusBanner } from "../components/UIPrimitives";
+import { LoadingSpinner, StatusBanner } from "../../shared/components/UIPrimitives";
 
 function formatShortDate(dateStr) {
   if (!dateStr) return "";
@@ -93,7 +94,7 @@ export default function AdminDashboardPage() {
           </div>
           <button
             type="button"
-            onClick={() => navigate("/admin/sermons?new=1")}
+            onClick={() => navigate(`${adminRoutePath("/sermons")}?new=1`)}
             className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#7e331d] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#682816]"
           >
             <Plus className="size-4" />
@@ -188,7 +189,7 @@ export default function AdminDashboardPage() {
                 </p>
               </div>
               <Link
-                to="/admin/sermons"
+                to={adminRoutePath("/sermons")}
                 className="text-[13px] font-semibold text-[#7e331d] hover:underline"
               >
                 Manage All Sermons →
@@ -261,7 +262,7 @@ export default function AdminDashboardPage() {
                   UPCOMING EVENTS &amp; RSVPS
                 </h2>
                 <Link
-                  to="/admin/events"
+                  to={adminRoutePath("/events")}
                   className="text-[13px] font-semibold text-[#7e331d] hover:underline"
                 >
                   View Calendar
@@ -293,7 +294,7 @@ export default function AdminDashboardPage() {
                     RECENT CONTACT &amp; PRAYER
                   </h2>
                   <Link
-                    to="/admin/messages"
+                    to={adminRoutePath("/messages")}
                     className="text-[12px] font-semibold text-[#7e331d] hover:underline"
                   >
                     {stats.unread_messages ?? 0} Unread
@@ -309,7 +310,7 @@ export default function AdminDashboardPage() {
                         <p className="mt-0.5 truncate text-[13px] text-[#55433e]">{msg.message}</p>
                       </div>
                       <Link
-                        to="/admin/messages"
+                        to={adminRoutePath("/messages")}
                         className="shrink-0 text-[12px] font-semibold text-[#7e331d] hover:underline"
                       >
                         Review
@@ -328,7 +329,7 @@ export default function AdminDashboardPage() {
                     SITE ANNOUNCEMENTS
                   </h2>
                   <Link
-                    to="/admin/announcements"
+                    to={adminRoutePath("/announcements")}
                     className="text-[12px] font-semibold text-[#7e331d] hover:underline"
                   >
                     Manage
