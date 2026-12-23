@@ -56,7 +56,7 @@ export default function AdminLoginPage() {
           </div>
           <div>
             <p className="text-[12px] font-medium uppercase tracking-[1.2px] text-[#7e331d]">
-              {settings?.church_name || "COVENANT"} {settings?.church_subtitle || "CHAPEL"}
+              {settings?.church_name || "TEMPLE INDEPENDENT"} {settings?.church_subtitle || "BAPTIST CHURCH"}
             </p>
             <h1 className="mt-1 font-display text-[36px] leading-[40px] uppercase text-[#221a17]">
               CHURCH STAFF SIGN IN

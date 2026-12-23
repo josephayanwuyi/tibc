@@ -20,20 +20,20 @@ export default function AboutPage() {
 
       <main className="flex-1">
         {/* Dark Editorial Hero */}
-        <section className="bg-[#140c0a] px-5 pb-16 pt-12 sm:px-8 lg:px-20 lg:pb-20 lg:pt-16">
+        <section className="bg-[#140c0a] px-5 pb-8 pt-6 sm:px-8 lg:px-20 lg:pb-20 lg:pt-16">
           <div className="mx-auto flex max-w-[1280px] flex-col gap-12 lg:px-16">
-            <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-8 flex flex-col gap-4">
-                <p className="text-[12px] font-medium uppercase tracking-[1.2px] text-[#ffb5a0]">
+            <div className="grid grid-cols-1 items-end gap-3 lg:grid-cols-12 lg:gap-8">
+              <div className="lg:col-span-8 flex flex-col gap-2">
+                <p className="text-[8px] md:text-[12px] font-medium uppercase tracking-[1.2px] text-[#ffb5a0]">
                   {settings?.about_hero_eyebrow || "ABOUT TEMPLE INDEPENDENT BAPTIST CHURCH"}
                 </p>
-                <h1 className="font-display text-[40px] leading-[44px] sm:text-[56px] sm:leading-[60px] uppercase text-[#feede9]">
+                <h1 className="font-display text-[clamp(1.6rem,5.7vw,2.5rem)] leading-[1.12] sm:text-[56px] sm:leading-[60px] uppercase text-[#feede9]">
                   {settings?.about_hero_headline ||
                     "A CHURCH WHERE EVERYBODY IS SOMEBODY AND CHRIST THE HEAD."}
                 </h1>
               </div>
               <div className="lg:col-span-4">
-                <p className="text-[17px] leading-[27px] text-[#dbc1ba]">
+                <p className="text-[14px] md:text-[17px] leading-[1.12] text-[#dbc1ba]">
                   {settings?.about_hero_aside ||
                     "We preach the Crucifixion, Death and Resurrection of Jesus Christ."}
                 </p>
@@ -41,7 +41,7 @@ export default function AboutPage() {
             </div>
 
             <div className="overflow-hidden rounded-[8px] border border-[#55433e] bg-[#261e1b]">
-              <div className="aspect-[1150/540] max-h-[540px] w-full">
+              <div className="aspect-[1150/640] max-h-[540px] w-full">
                 <img
                   src={churchExteriorImg}
                   alt="Sanctuary exterior"
@@ -53,13 +53,13 @@ export default function AboutPage() {
         </section>
 
         {/* Story & History */}
-        <section className="bg-[#fff8f6] px-5 py-16 sm:px-8 lg:px-20 lg:py-24">
+        <section className="bg-[#fff8f6] px-5 py-8 sm:px-8 lg:px-20 lg:py-24">
           <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 lg:grid-cols-12 lg:px-16">
-            <div className="lg:col-span-5 flex flex-col gap-6">
-              <p className="text-[12px] font-medium uppercase tracking-[1.2px] text-[#7e331d]">
+            <div className="lg:col-span-5 flex flex-col gap-3 lg:grid-cols-12 lg:gap-8">
+              <p className="text-[10px] md:text-[12px] font-medium uppercase tracking-[1.2px] text-[#7e331d]">
                 {settings?.history_eyebrow || "OUR STORY & HISTORY"}
               </p>
-              <h2 className="font-display text-[36px] leading-[40px] sm:text-[42px] sm:leading-[46px] uppercase text-[#221a17]">
+              <h2 className="font-display text-[clamp(1.6rem,5.7vw,2.5rem)] leading-[1.12] sm:text-[42px] sm:leading-[46px] uppercase text-[#221a17]">
                 {settings?.history_headline || "A JOURNEY OF FAITH, GROWTH AND GOD'S FAITHFULNESS."}
               </h2>
               {milestones.length > 0 && (
@@ -79,7 +79,7 @@ export default function AboutPage() {
                 .split(/\r?\n+/)
                 .filter(Boolean)
                 .map((para, idx) => (
-                  <p key={idx} className={idx === 0 ? "text-[18px] leading-[28px] text-[#221a17]" : ""}>
+                  <p key={idx} className={idx === 0 ? "text-[18px] leading-[24px] text-[#221a17]" : "text-[12px] md:text-[16px] leading-[1.12] text-justify"}>
                     {para}
                   </p>
                 ))}
@@ -193,7 +193,7 @@ export default function AboutPage() {
                     key={pastor.id}
                     className="flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-[8px] border border-[#55433e] bg-[#261e1b] p-5 sm:p-6"
                   >
-                    <div className="mx-auto aspect-[4/5] w-full max-w-[220px] shrink-0 overflow-hidden rounded-[6px] border border-[#55433e] bg-[#140c0a] flex items-center justify-center sm:mx-0 sm:aspect-auto sm:h-[180px] sm:w-[150px]">
+                    <div className="mx-auto aspect-[4/5] w-full max-w-[240px] shrink-0 overflow-hidden rounded-[6px] border border-[#55433e] bg-[#140c0a] flex items-center justify-center sm:h-[180px] sm:w-[150px]">
                       {pastor.photo_url ? (
                         <img
                           src={pastor.photo_url}

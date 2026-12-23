@@ -87,17 +87,17 @@ export default function HomePage() {
 
           <div className="relative mx-auto flex w-full max-w-[1280px] flex-col gap-6 sm:gap-8 lg:gap-10 pb-8 pt-8 sm:pb-12 sm:pt-14 lg:px-16 lg:pb-14 lg:pt-16">
             <div className="flex max-w-[768px] flex-col gap-2.5 sm:gap-4">
-              <p className="text-[8px] sm:text-[8px] font-medium uppercase leading-[16px] tracking-[0.9px] sm:tracking-[1.2px] text-[#feede9]">
+              <p className="text-[8px] md:text-[12px] font-medium uppercase leading-[16px] tracking-[0.9px] sm:tracking-[1.2px] text-[#feede9]">
                 {settings.hero_eyebrow || "SUNDAYS AT 9:30 AM · PAPA ALAPO, OGBOMOSO."}
               </p>
-              <h1 className="font-display text-[clamp(1.38rem,5.7vw,2.5rem)] leading-[1.12] sm:text-[56px] sm:leading-[60px] uppercase tracking-[0.3px] sm:tracking-[0.5px] text-white break-words">
+              <h1 className="font-display text-[clamp(1.6rem,5.7vw,2.5rem)] leading-[1.12] sm:text-[56px] sm:leading-[60px] uppercase tracking-[0.3px] sm:tracking-[0.5px] text-white break-words">
                 {settings.hero_headline_prefix || "A CHURCH WHERE"}{" "}
                 <span className="text-[#ffb5a0]">
                   {settings.hero_headline_highlight || "EVERYBODY IS SOMEBODY"}
                 </span>{" "}
                 {settings.hero_headline_suffix || "AND CHRIST THE HEAD."}
               </h1>
-              <p className="max-w-[680px] text-[14px] leading-[18px] sm:text-[16px] sm:leading-[24px] text-[#feede9] italic">
+              <p className="max-w-[680px] text-[12px] md:text-[16px] leading-[14px] sm:text-[16px] sm:leading-[24px] text-[#feede9] italic">
                 {settings.hero_subtitle ||
                   "All worshippers especially those worshipping with us for the first time, (our guest) are welcome to the church."}
               </p>
@@ -148,7 +148,7 @@ export default function HomePage() {
                 <p className="text-[11px] sm:text-[12px] font-medium uppercase tracking-[1px] sm:tracking-[1.2px] text-[#7e331d]">
                   {settings.welcome_eyebrow || "WELCOME TO TIBC, OGBOMOSO"}
                 </p>
-                <h2 className="font-display text-[clamp(1.5rem,6.5vw,2.25rem)] leading-[1.1] sm:text-[42px] sm:leading-[48px] uppercase text-[#221a17] break-words">
+                <h2 className="font-display text-[clamp(1.6rem,6.5vw,2.25rem)] leading-[1.1] sm:text-[42px] sm:leading-[48px] uppercase text-[#221a17] break-words">
                   {settings.welcome_headline || "A CHURCH WHERE EVERYBODY IS SOMEBODY AND CHRIST THE HEAD."}
                 </h2>
               </div>

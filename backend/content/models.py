@@ -37,8 +37,8 @@ class SiteSettings(models.Model):
         default="https://maps.google.com/?q=Papa+Alapo+Ogbomoso",
     )
 
-    # Welcome / About Copy
-    welcome_eyebrow = models.CharField(max_length=160, default="WELCOME TO COVENANT CHAPEL")
+    # Welcome / About
+    welcome_eyebrow = models.CharField(max_length=160, default="WELCOME TO TEMPLE INDEPENDENT BAPTIST CHURCH")
     welcome_headline = models.CharField(
         max_length=255,
         default="WE ARE A NEIGHBORHOOD CHURCH ROOTED IN SCRIPTURE, OPEN TO EVERY NEIGHBOR.",

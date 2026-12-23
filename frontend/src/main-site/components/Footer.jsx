@@ -15,8 +15,8 @@ export default function Footer() {
   const { site_settings: settings } = useSiteContent();
   const [legalModal, setLegalModal] = useState(null);
 
-  const churchName = settings?.church_name || "COVENANT";
-  const churchSubtitle = settings?.church_subtitle || "CHAPEL";
+  const churchName = settings?.church_name || "TEMPLE INDEPENDENT";
+  const churchSubtitle = settings?.church_subtitle || "BAPTIST CHURCH";
   const footerAbout =
     settings?.footer_about ||
     "A historic, welcoming congregation rooted in scripture, quiet liturgy, and compassionate service to our city.";

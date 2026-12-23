@@ -47,10 +47,10 @@ export default function AdminLayout({ eyebrow, title, headerRight, children }) {
           </div>
           <div className="flex flex-col">
             <span className="font-display text-[18px] leading-[18px] uppercase text-[#feede9]">
-              {settings?.church_name || "COVENANT"}
+              {settings?.church_name || "TEMPLE INDEPENDENT"}
             </span>
             <span className="mt-1 text-[11px] font-medium uppercase tracking-[1.2px] text-[#ffb5a0]">
-              PARISH ADMIN
+              CHURCH ADMIN
             </span>
           </div>
         </Link>

@@ -20,8 +20,8 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { site_settings: settings } = useSiteContent();
 
-  const churchName = settings?.church_name || "COVENANT";
-  const churchSubtitle = settings?.church_subtitle || "CHAPEL";
+  const churchName = settings?.church_name || "TEMPLE INDEPENDENT";
+  const churchSubtitle = settings?.church_subtitle || "BAPTIST CHURCH";
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#140c0a] border-b border-[#55433e]">
